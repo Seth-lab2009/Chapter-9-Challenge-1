@@ -1,17 +1,20 @@
 #include <iostream>
 using namespace std;
 
-// Function that dynamically allocates an array
-int* allocateArray(int size) {
-    int* arr = new int[size];
-    return arr;
-}
+// Function prototype
+int* allocateArray(int size);
 
 int main() {
     int num;
 
     cout << "How many elements do you want? ";
     cin >> num;
+
+    // Validate input
+    if (num <= 0) {
+        cout << "Invalid size." << endl;
+        return 1;
+    }
 
     // Call the function
     int* numbers = allocateArray(num);
@@ -28,8 +31,16 @@ int main() {
         cout << numbers[i] << " ";
     }
 
+    cout << endl;
+
     // Free the memory
     delete[] numbers;
 
     return 0;
+}
+
+// Function definition
+int* allocateArray(int size) {
+    int* arr = new int[size];
+    return arr;
 }
